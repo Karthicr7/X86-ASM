@@ -1,0 +1,59 @@
+
+
+.data
+     
+str1 : .asciiz " Enter the Number :"
+str2 : .asciiz "The factorial of given no is :"
+no   : .word
+ans  : .word
+
+.text
+.globl main
+main:
+    li $v0,4
+	la $a0,str1
+	syscall
+	   
+    li $v0,5
+	syscall
+	  
+    sw $v0,no
+	lw $a0,no
+    jal fact
+    sw $v0,ans
+	   
+	li $v0,4
+	la $a0,str2
+	syscall
+	   
+	li $v0,2
+	lw $a0,ans
+	syscall
+	li $v0,10
+	syscall
+	   
+	   
+	   
+	   
+.globl fact
+
+fact:
+    subu $sp,$sp,8
+	sw $ra,$sp
+	sw $s0,4($sp)
+	 
+	li $s0,1
+	beq $a0,0,factend
+	 
+	move $s0,$a0
+	sub $a0,$a0,1
+	 
+	mul $v0,$a0,$v0
+	 
+factend:
+        lw $ra,$sp
+		lw $s0,4($sp)
+		addu $sp,$sp,8
+		jr $ra
+	
+	
